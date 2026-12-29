@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NurKleen AI Assistant</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f2f5fa;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 18px #0001;
+}
+h2 { color: #123b78; }
+#chat {
+  height: 350px;
+  overflow-y: auto;
+  background: #f7f9fc;
+  padding: 12px;
+  border-radius: 10px;
+}
+.message {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+.bot { background: #e4edff; }
+.user { background: #dff5e6; text-align: right; }
+.controls { display: flex; gap: 8px; margin-top: 12px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+button {
+  padding: 12px;
+  background: #164b91;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+small { color: #777; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>NurKleen AI Assistant</h2>
+  <small>Bersih, Berkat, Bermanfaat</small>
+  <p>Assalamualaikum! Saya pembantu maya NurKleen. Apa yang boleh saya bantu?</p>
+  <div id="chat" aria-live="polite"></div>
+  <div class="controls">
+    <input id="question" placeholder="Taip soalan anda...">
+    <button onclick="sendMessage()">Hantar</button>
+  </div>
+  <small>Prototaip demo. Jawapan belum disambungkan kepada AI sebenar.</small>
+</div>
+<script>
+const answers = [
+  {
+    keywords: ["harga", "berapa"],
+    reply: "Harga bergantung pada jenis produk dan lokasi mesin. Sila semak harga yang dipaparkan pada mesin NurKleen."
+  },
+  {
+    keywords: ["guna", "cara", "mesin"],
+    reply: "Bawa botol sendiri, masukkan bayaran mengikut jumlah yang dikehendaki dan tekan butang hijau untuk mengeluarkan sabun. Tekan semula untuk berhenti."
+  },
+  {
+    keywords: ["s10"],
+    reply: "S10 ialah salah satu pilihan produk detergent NurKleen. Untuk maklumat harga dan stok terkini, sila hubungi HQ."
+  },
+  {
+    keywords: ["s20"],
+    reply: "S20 ialah pilihan detergent NurKleen. Untuk maklumat harga dan stok terkini, sila hubungi HQ."
+  },
+  {
+    keywords: ["usahawan", "bisnes", "bisnes"],
+    reply: "Terima kasih kerana berminat menjadi Usahawan NurKleen! Sila hubungi HQ melalui laman rasmi nurkleen.my untuk maklumat lanjut."
+  }
+];
+
+function getAnswer(question) {
+  const q = question.toLowerCase();
+  const match = answers.find(item =>
+    item.keywords.some(word => q.includes(word))
+  );
+  return match
+    ? match.reply
+    : "Maaf, saya belum mempunyai maklumat yang tepat untuk soalan ini. Sila hubungi HQ NurKleen untuk bantuan lanjut.";
+}
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  document.getElementById("chat").appendChild(div);
+  document.getElementById("chat").scrollTop =
+    document.getElementById("chat").scrollHeight;
+}
+
+function sendMessage() {
+  const input = document.getElementById("question");
+  const question = input.value.trim();
+  if (!question) return;
+  addMessage(question, "user");
+  addMessage(getAnswer(question), "bot");
+  input.value = "";
+}
+
+document.getElementById("question").addEventListener("keydown", e => {
+  if (e.key === "Enter") sendMessage();
+});
+
+addMessage("Selamat datang ke NurKleen! Boleh saya bantu anda?", "bot");
+</script>
+</body>
+</html>
